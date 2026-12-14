@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOBA BLOOM — Sip Something Happy | Online Ordering Dubai</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lavender: '#F3E8FF',
+            lilac: '#E9D5FF',
+            blush: '#FCE7F3',
+            plum: '#3B0764',
+            plumLight: '#6B21A8',
+            berry: '#EC4899',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF5FF;
+      color: #3B0764;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+    .drink-img-wrap {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      background-color: #F3E8FF;
+    }
+    .drink-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .drink-img-wrap img {
+      transform: scale(1.06);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pink-200 selection:text-plum">
+
+  <!-- TOP PROMOTIONAL BANNER -->
+  <div class="bg-plum text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
+    <span>Free delivery on orders <strong>AED 95+</strong> in Al Nahda, Dubai</span>
+    <span class="mx-2 opacity-40">•</span>
+    <span class="text-pink-200">Freshly brewed daily 11:00 AM – 11:30 PM</span>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-lilac shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- LOGO -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-lavender via-blush to-lilac border border-white shadow-sm flex items-center justify-center group-hover:scale-105 transition">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M35 8L41 22" stroke="#EC4899" stroke-width="5" stroke-linecap="round"/>
+            <rect x="16" y="20" width="32" height="6" rx="3" fill="#3B0764"/>
+            <path d="M19 26H45L41 53C40.5 56 38 58 35 58H29C26 58 23.5 56 23 53L19 26Z" fill="#E9D5FF" stroke="#3B0764" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M21 38H43L41 53C40.5 55.8 38 57.5 35 57.5H29C26 57.5 23.5 55.8 23 53L21 38Z" fill="#F9A8D4"/>
+            <circle cx="28" cy="49" r="3" fill="#3B0764"/>
+            <circle cx="36" cy="51" r="3" fill="#3B0764"/>
+            <circle cx="32" cy="44" r="2.5" fill="#3B0764"/>
+            <circle cx="14" cy="18" r="2.5" fill="#EC4899"/>
+            <circle cx="50" cy="14" r="2" fill="#A855F7"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-plum leading-none block">BOBA BLOOM</span>
+          <span class="text-[10px] sm:text-xs font-semibold text-pink-500 tracking-wide uppercase">Sip Something Happy</span>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-plum/80">
+        <a href="#best-sellers" class="hover:text-pink-600 transition">Best Sellers</a>
+        <a href="#menu" class="hover:text-pink-600 transition">Full Menu</a>
+        <a href="#deals" class="hover:text-pink-600 transition">Special Deals</a>
+        <a href="#about" class="hover:text-pink-600 transition">About Us</a>
+        <a href="#contact" class="hover:text-pink-600 transition">Contact</a>
+      </nav>
+
+      <!-- CART BUTTON -->
+      <button
+        id="openCartBtn"
+        type="button"
+        class="flex items-center gap-2.5 bg-plum hover:bg-plumLight text-white px-4 py-2.5 rounded-full font-semibold text-sm shadow-md shadow-purple-200 transition active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <span class="hidden sm:inline">Cart</span>
+        <span id="cartCountBadge" class="bg-pink-400 text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-lavender via-blush to-white border-b border-lilac/60">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-lilac/40 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-pink-200/40 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative">
+        <!-- LEFT COPY -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/90 border border-lilac px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-plum shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-500 animate-pulse"></span>
+            Al Nahda, Dubai • Handcrafted Bubble Tea
+          </div>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-plum">
+            Sip Something <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">Happy</span> Every Day
+          </h1>
+          <p class="text-base sm:text-lg text-plum/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Creamy brown sugar milk teas, vibrant fruit teas, and chewy handcrafted pearls made fresh to order. Customize your sweetness, ice, and toppings in seconds and order directly via WhatsApp.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#menu" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-plum hover:bg-plumLight text-white font-bold text-sm sm:text-base shadow-lg shadow-purple-200 transition active:scale-95">
+              Order Menu Now
+            </a>
+            <a href="#deals" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-lavender border border-lilac text-plum font-bold text-sm sm:text-base shadow-sm transition">
+              View Special Deals
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-4 max-w-md mx-auto lg:mx-0 border-t border-lilac/70">
+            <div>
+              <p class="font-display font-bold text-xl sm:text-2xl text-plum">15+</p>
+              <p class="text-xs text-plum/65 font-medium">Fresh Drinks</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-xl sm:text-2xl text-plum">0–100%</p>
+              <p class="text-xs text-plum/65 font-medium">Sugar Levels</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-xl sm:text-2xl text-plum">AED 95</p>
+              <p class="text-xs text-plum/65 font-medium">Free Delivery</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT FEATURED DRINK CARD -->
+        <div class="lg:col-span-6">
+          <div class="relative max-w-lg mx-auto">
+            <div class="bg-white rounded-3xl p-0 overflow-hidden shadow-2xl shadow-purple-200/80 border-4 border-white">
+              <div class="drink-img-wrap aspect-[4/3] w-full p-0 overflow-hidden relative">
+                <img
+                  id="heroFeaturedImg"
+                  src=""
+                  alt="Classic Brown Sugar Milk Tea"
+                  class="w-full h-full object-cover object-center"
+                />
+                <div class="absolute top-4 left-4 bg-white/95 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-plum shadow-md">
+                  #1 Best Seller
+                </div>
+                <div class="absolute bottom-4 right-4 bg-plum/95 text-white px-4 py-2 rounded-2xl shadow-lg text-sm font-bold">
+                  AED 22
+                </div>
+              </div>
+              <div class="p-5 sm:p-6 flex items-center justify-between gap-4 bg-white">
+                <div>
+                  <h2 class="font-display font-bold text-lg sm:text-xl text-plum">Classic Brown Sugar Milk Tea</h2>
+                  <p class="text-xs sm:text-sm text-plum/70 mt-0.5">Warm tapioca pearls & caramelized syrup</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="openCustomizeModal('mt-brown-sugar')"
+                  class="shrink-0 bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md transition active:scale-95"
+                >
+                  Customize
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST SELLERS SECTION -->
+    <section id="best-sellers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pink-500">Customer Favorites</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-plum mt-1">Best Sellers</h2>
+        </div>
+        <a href="#menu" class="text-sm font-bold text-plumLight hover:text-pink-600 transition flex items-center gap-1">
+          Explore Full Menu
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div id="bestSellersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- FULL MENU SECTION -->
+    <section id="menu" class="bg-white border-y border-lilac/70 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pink-500">Freshly Crafted</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-plum mt-1">Our Complete Menu</h2>
+          <p class="text-sm sm:text-base text-plum/70 mt-2">
+            Pick your favorite milk tea, fruit tea, special boba, or value pack. Tap any drink to customize size, sugar, ice, and toppings.
+          </p>
+        </div>
+
+        <!-- SEARCH & FILTER BAR -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
+          <!-- CATEGORY PILLS -->
+          <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- LIVE SEARCH -->
+          <div class="relative w-full md:w-72 shrink-0">
+            <svg class="w-5 h-5 text-plum/40 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.65a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search drinks, taro, mango..."
+              class="w-full pl-11 pr-4 py-2.5 rounded-full bg-lavender/60 border border-lilac text-sm text-plum placeholder:text-plum/45 focus:outline-none focus:ring-2 focus:ring-pink-400"
+            />
+          </div>
+        </div>
+
+        <!-- MENU GRID -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="emptySearchState" class="hidden text-center py-12 bg-lavender/40 rounded-3xl border border-lilac">
+          <p class="font-display font-bold text-xl text-plum">No drinks found</p>
+          <p class="text-sm text-plum/65 mt-1">Try another keyword or clear your search filter.</p>
+          <button type="button" onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-plum text-white text-sm font-bold">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL DEALS BANNER -->
+    <section id="deals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="bg-gradient-to-r from-plum via-plumLight to-pink-600 rounded-3xl p-6 sm:p-10 text-white shadow-xl mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">Value Bundles</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Special Deals & Sharing Packs</h2>
+          <p class="text-white/85 text-sm sm:text-base mt-2 max-w-xl">
+            Save more when you sip with friends! Choose our Boba Duo, Friends Pack (4 Drinks), or Any 2 Classic Milk Teas.
+          </p>
+        </div>
+        <button type="button" onclick="setCategory('Special Deals'); document.getElementById('menu').scrollIntoView({behavior:'smooth'});" class="shrink-0 bg-white text-plum hover:bg-lavender font-bold px-6 py-3 rounded-full text-sm shadow-lg transition">
+          Shop All Deals
+        </button>
+      </div>
+      <div id="dealsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="bg-gradient-to-br from-lavender via-white to-blush border-t border-lilac/70 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div class="space-y-5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pink-500">About Boba Bloom</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-plum">Brewed With Joy in Al Nahda, Dubai</h2>
+          <p class="text-sm sm:text-base text-plum/75 leading-relaxed">
+            At <strong>BOBA BLOOM</strong>, every cup starts with freshly steeped loose-leaf teas, slow-simmered brown sugar tapioca pearls, and real fruit purees. Whether you love classic creamy milk tea or refreshing jasmine fruit infusions, we craft every order exactly the way you like it.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="bg-white p-4 rounded-2xl border border-lilac shadow-sm">
+              <h3 class="font-display font-bold text-base text-plum">Custom Sweetness</h3>
+              <p class="text-xs text-plum/70 mt-1">Choose 0%, 25%, 50%, 75%, or 100% sugar level on every single drink.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-lilac shadow-sm">
+              <h3 class="font-display font-bold text-base text-plum">Fresh Toppings</h3>
+              <p class="text-xs text-plum/70 mt-1">Chewy tapioca pearls, popping boba, coconut jelly, and silky cream cheese foam.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border-4 border-white shadow-xl overflow-hidden">
+          <div class="drink-img-wrap aspect-[4/3] w-full p-0 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=1200&q=90"
+              alt="Freshly made bubble tea lineup at Boba Bloom"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & HOURS SECTION -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-lilac shadow-sm">
+          <h3 class="font-display font-bold text-xl text-plum mb-3">Opening Hours</h3>
+          <ul class="space-y-2 text-sm text-plum/75">
+            <li class="flex justify-between"><span>Monday – Thursday</span><span class="font-semibold text-plum">11:00 AM – 11:00 PM</span></li>
+            <li class="flex justify-between"><span>Friday – Sunday</span><span class="font-semibold text-plum">11:00 AM – 12:30 AM</span></li>
+            <li class="flex justify-between"><span>Delivery Cutoff</span><span class="font-semibold text-pink-600">30 mins before close</span></li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-lilac shadow-sm">
+          <h3 class="font-display font-bold text-xl text-plum mb-3">Delivery & Pickup</h3>
+          <p class="text-sm text-plum/75 leading-relaxed">
+            Fast delivery across <strong>Al Nahda, Dubai</strong> and nearby neighborhoods. Standard delivery fee is <strong>AED 10</strong>, or <strong>FREE</strong> on orders of <strong>AED 95+</strong>.
+          </p>
+          <p class="text-xs text-plum/60 mt-3 font-medium">Pickup orders are ready in approximately 10–15 minutes.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-lilac shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-xl text-plum mb-2">Location & WhatsApp</h3>
+            <p class="text-sm text-plum/75">Al Nahda, Dubai, UAE <span class="text-xs font-semibold text-pink-600">(Demo Address)</span></p>
+            <p class="text-sm text-plum/75 mt-1">WhatsApp: <span class="font-semibold">+971 50 000 0000 (Demo)</span></p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 mt-4">
+            <a href="https://maps.google.com/?q=Al+Nahda+Dubai+UAE" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-lavender hover:bg-lilac text-plum text-xs font-bold transition">
+              Google Maps Link
+            </a>
+            <a href="https://wa.me/971500000000" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition">
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-plum text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-8 text-center md:text-left">
+      <div class="space-y-2">
+        <div class="flex items-center justify-center md:justify-start gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M35 8L41 22" stroke="#F472B6" stroke-width="5" stroke-linecap="round"/>
+              <rect x="16" y="20" width="32" height="6" rx="3" fill="#FFFFFF"/>
+              <path d="M19 26H45L41 53C40.5 56 38 58 35 58H29C26 58 23.5 56 23 53L19 26Z" fill="#E9D5FF"/>
+              <circle cx="28" cy="48" r="3" fill="#3B0764"/>
+              <circle cx="36" cy="50" r="3" fill="#3B0764"/>
+            </svg>
+          </div>
+          <span class="font-display font-bold text-2xl tracking-tight">BOBA BLOOM</span>
+        </div>
+        <p class="text-pink-200 text-sm font-medium">Sip Something Happy</p>
+        <p class="text-white/65 text-xs">Al Nahda, Dubai, UAE • Demo Online Ordering Store</p>
+      </div>
+      <div class="text-xs text-white/70 space-y-1.5">
+        <p class="font-semibold text-white">Quick Links</p>
+        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+          <a href="#best-sellers" class="hover:text-pink-300">Best Sellers</a>
+          <a href="#menu" class="hover:text-pink-300">Menu</a>
+          <a href="#deals" class="hover:text-pink-300">Deals</a>
+          <a href="#about" class="hover:text-pink-300">About</a>
+          <a href="#contact" class="hover:text-pink-300">Contact</a>
+        </div>
+        <p class="pt-3 text-white/50">© 2026 BOBA BLOOM (Demo Business). All prices in AED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    href="https://wa.me/971500000000"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center transition hover:scale-105 active:scale-95"
+  >
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+    </svg>
+  </a>
+
+  <!-- DRINK CUSTOMIZATION MODAL -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- MODAL IMAGE -->
+      <div class="relative drink-img-wrap aspect-[4/3] w-full p-0 overflow-hidden shrink-0 max-h-52">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover object-center" />
+        <button type="button" onclick="closeCustomizeModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-plum font-bold shadow flex items-center justify-center hover:bg-lavender">✕</button>
+      </div>
+      <!-- MODAL BODY -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <div>
+          <h3 id="modalTitle" class="font-display font-bold text-2xl text-plum"></h3>
+          <p id="modalDesc" class="text-xs sm:text-sm text-plum/70 mt-1"></p>
+        </div>
+
+        <!-- SIZE -->
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-plum/70 mb-2">1. Choose Size</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="size" value="Regular" data-extra="0" class="peer sr-only" checked onchange="updateModalPrice()" />
+              <div class="p-3 rounded-2xl border border-lilac peer-checked:border-pink-500 peer-checked:bg-blush/50 text-center text-sm font-bold transition">
+                Regular <span class="block text-xs font-medium text-plum/60">Standard</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="size" value="Large" data-extra="4" class="peer sr-only" onchange="updateModalPrice()" />
+              <div class="p-3 rounded-2xl border border-lilac peer-checked:border-pink-500 peer-checked:bg-blush/50 text-center text-sm font-bold transition">
+                Large <span class="block text-xs font-medium text-pink-600">+AED 4</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- SUGAR LEVEL -->
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-plum/70 mb-2">2. Sugar Level</p>
+          <div class="grid grid-cols-5 gap-1.5">
+            <label class="cursor-pointer"><input type="radio" name="sugar" value="0%" class="peer sr-only" /><div class="py-2 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">0%</div></label>
+            <label class="cursor-pointer"><input type="radio" name="sugar" value="25%" class="peer sr-only" /><div class="py-2 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">25%</div></label>
+            <label class="cursor-pointer"><input type="radio" name="sugar" value="50%" class="peer sr-only" checked /><div class="py-2 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">50%</div></label>
+            <label class="cursor-pointer"><input type="radio" name="sugar" value="75%" class="peer sr-only" /><div class="py-2 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">75%</div></label>
+            <label class="cursor-pointer"><input type="radio" name="sugar" value="100%" class="peer sr-only" /><div class="py-2 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">100%</div></label>
+          </div>
+        </div>
+
+        <!-- ICE LEVEL -->
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-plum/70 mb-2">3. Ice Level</p>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer"><input type="radio" name="ice" value="No Ice" class="peer sr-only" /><div class="py-2.5 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">No Ice</div></label>
+            <label class="cursor-pointer"><input type="radio" name="ice" value="Less Ice" class="peer sr-only" checked /><div class="py-2.5 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">Less Ice</div></label>
+            <label class="cursor-pointer"><input type="radio" name="ice" value="Regular Ice" class="peer sr-only" /><div class="py-2.5 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">Regular Ice</div></label>
+          </div>
+        </div>
+
+        <!-- TOPPINGS -->
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-plum/70 mb-2">4. Extra Toppings (Optional)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl border border-lilac hover:bg-lavender/40 text-xs font-bold">
+              <span class="flex items-center gap-2"><input type="checkbox" name="topping" value="Tapioca Pearls" data-extra="3" onchange="updateModalPrice()" class="accent-pink-500 w-4 h-4" /> Tapioca Pearls</span>
+              <span class="text-pink-600">+3</span>
+            </label>
+            <label class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl border border-lilac hover:bg-lavender/40 text-xs font-bold">
+              <span class="flex items-center gap-2"><input type="checkbox" name="topping" value="Popping Boba" data-extra="4" onchange="updateModalPrice()" class="accent-pink-500 w-4 h-4" /> Popping Boba</span>
+              <span class="text-pink-600">+4</span>
+            </label>
+            <label class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl border border-lilac hover:bg-lavender/40 text-xs font-bold">
+              <span class="flex items-center gap-2"><input type="checkbox" name="topping" value="Coconut Jelly" data-extra="3" onchange="updateModalPrice()" class="accent-pink-500 w-4 h-4" /> Jelly</span>
+              <span class="text-pink-600">+3</span>
+            </label>
+            <label class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl border border-lilac hover:bg-lavender/40 text-xs font-bold">
+              <span class="flex items-center gap-2"><input type="checkbox" name="topping" value="Cream Cheese Foam" data-extra="5" onchange="updateModalPrice()" class="accent-pink-500 w-4 h-4" /> Cream Cheese</span>
+              <span class="text-pink-600">+5</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- CUSTOM INSTRUCTIONS -->
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-plum/70 mb-1.5">Special Instructions</p>
+          <input id="modalNote" type="text" placeholder="e.g., extra warm pearls, less foam..." class="w-full px-3.5 py-2.5 rounded-xl border border-lilac text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+      </div>
+      <!-- MODAL FOOTER -->
+      <div class="p-4 sm:p-5 border-t border-lilac bg-lavender/40 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase text-plum/60">Item Total</p>
+          <p id="modalTotal" class="font-display font-bold text-2xl text-plum">AED 22</p>
+        </div>
+        <button type="button" onclick="confirmAddToCart()" class="bg-plum hover:bg-plumLight text-white font-bold px-7 py-3 rounded-full text-sm shadow-lg transition active:scale-95">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-plum/50 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+      <!-- HEADER -->
+      <div class="p-5 border-b border-lilac flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl text-plum">Your Order Cart</h3>
+          <p id="cartSubtitle" class="text-xs text-plum/60">Review drinks & checkout on WhatsApp</p>
+        </div>
+        <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full bg-lavender text-plum font-bold hover:bg-lilac">✕</button>
+      </div>
+
+      <!-- FREE DELIVERY PROGRESS -->
+      <div class="px-5 py-3 bg-blush/50 border-b border-lilac/60">
+        <p id="deliveryProgressText" class="text-xs font-bold text-plum mb-1.5">Add AED 95 more for FREE delivery!</p>
+        <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+          <div id="deliveryProgressBar" class="h-full bg-gradient-to-r from-pink-400 to-purple-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- ITEMS & CHECKOUT FORM -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- EMPTY STATE -->
+        <div id="cartEmptyState" class="text-center py-12">
+          <p class="font-display font-bold text-xl text-plum">Your cart is empty</p>
+          <p class="text-sm text-plum/60 mt-1">Add a delicious bubble tea to get started!</p>
+        </div>
+
+        <!-- WHATSAPP CHECKOUT FORM -->
+        <div id="checkoutSection" class="hidden pt-4 border-t border-lilac space-y-3.5">
+          <h4 class="font-display font-bold text-lg text-plum">Checkout Details</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="orderType" value="Delivery" class="peer sr-only" checked onchange="renderCart()" />
+              <div class="py-2 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">Delivery (AED 10)</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="orderType" value="Pickup" class="peer sr-only" onchange="renderCart()" />
+              <div class="py-2 rounded-xl border border-lilac peer-checked:bg-plum peer-checked:text-white text-center text-xs font-bold">Pickup (Free)</div>
+            </label>
+          </div>
+          <input id="custName" type="text" placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-lilac text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          <input id="custPhone" type="tel" placeholder="Mobile Number (e.g. 050 123 4567) *" class="w-full px-3.5 py-2.5 rounded-xl border border-lilac text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          <div id="addressFieldWrap">
+            <input id="custAddress" type="text" placeholder="Delivery Address (Building, Flat, Street) *" class="w-full px-3.5 py-2.5 rounded-xl border border-lilac text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <textarea id="custNotes" rows="2" placeholder="Special instructions (optional)" class="w-full px-3.5 py-2 rounded-xl border border-lilac text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+
+          <!-- SUMMARY -->
+          <div class="bg-lavender/50 rounded-2xl p-3.5 space-y-1.5 text-sm">
+            <div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotal" class="font-bold">AED 0</span></div>
+            <div class="flex justify-between"><span>Delivery Fee</span><span id="cartDeliveryFee" class="font-bold">AED 0</span></div>
+            <div class="flex justify-between text-base font-display font-bold text-plum pt-1.5 border-t border-lilac"><span>Grand Total</span><span id="cartGrandTotal">AED 0</span></div>
+          </div>
+
+          <p id="checkoutError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+
+          <button type="button" onclick="placeWhatsAppOrder()" class="w-full py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition active:scale-95">
+            Order on WhatsApp
+          </button>
+          <button type="button" onclick="copyOrderMessage()" class="w-full py-2.5 rounded-full bg-lavender hover:bg-lilac text-plum font-bold text-xs transition">
+            Copy Order Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-plum text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-xl"></div>
+
+  <script>
+    const CONFIG = {
+      businessName: 'BOBA BLOOM',
+      whatsappNumber: '971500000000',
+      freeDeliveryThreshold: 95,
+      deliveryFee: 10,
+    };
+
+    const FEATURED_BOBA_IMG =
+      'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=1200&q=90';
+
+    const MENU_ITEMS = [
+      // MILK TEA
+      {
+        id: 'mt-brown-sugar',
+        name: 'Classic Brown Sugar Milk Tea',
+        category: 'Milk Tea',
+        price: 22,
+        bestSeller: true,
+        description: 'Rich caramelized brown sugar syrup swirled with fresh milk and warm chewy tapioca pearls.',
+        image: FEATURED_BOBA_IMG,
+      },
+      {
+        id: 'mt-taro',
+        name: 'Taro Milk Tea',
+        category: 'Milk Tea',
+        price: 24,
+        bestSeller: true,
+        description: 'Velvety lavender taro blended with creamy milk and a hint of sweet vanilla.',
+        image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'mt-thai',
+        name: 'Thai Milk Tea',
+        category: 'Milk Tea',
+        price: 23,
+        bestSeller: false,
+        description: 'Aromatic spiced Thai black tea finished with silky sweetened condensed milk.',
+        image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'mt-matcha',
+        name: 'Matcha Milk Tea',
+        category: 'Milk Tea',
+        price: 25,
+        bestSeller: false,
+        description: 'Ceremonial-grade green tea matcha whisked smoothly over cold milk and ice.',
+        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=1000&q=85',
+      },
+      // FRUIT TEA
+      {
+        id: 'ft-passion',
+        name: 'Passion Fruit Tea',
+        category: 'Fruit Tea',
+        price: 21,
+        bestSeller: false,
+        description: 'Zesty tropical passion fruit shaken with chilled jasmine green tea.',
+        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'ft-strawberry',
+        name: 'Strawberry Green Tea',
+        category: 'Fruit Tea',
+        price: 22,
+        bestSeller: true,
+        description: 'Fresh strawberry puree paired with crisp brewed green tea and ice.',
+        image: 'https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'ft-mango-peach',
+        name: 'Mango Peach Tea',
+        category: 'Fruit Tea',
+        price: 23,
+        bestSeller: false,
+        description: 'Golden mango and juicy peach nectar layered over refreshing iced tea.',
+        image: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'ft-lychee',
+        name: 'Lychee Jasmine Tea',
+        category: 'Fruit Tea',
+        price: 22,
+        bestSeller: false,
+        description: 'Floral jasmine tea infused with sweet lychee essence and chilled fruit bits.',
+        image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1000&q=85',
+      },
+      // SPECIAL BOBA
+      {
+        id: 'sb-brown-sugar',
+        name: 'Brown Sugar Boba',
+        category: 'Special Boba',
+        price: 26,
+        bestSeller: true,
+        description: 'Double brown sugar tiger stripes, fresh full-cream milk, and soft pearls.',
+        image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'sb-strawberry-cloud',
+        name: 'Strawberry Cloud Boba',
+        category: 'Special Boba',
+        price: 27,
+        bestSeller: false,
+        description: 'Pink strawberry milk crowned with whipped cream cheese cloud foam.',
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'sb-oreo',
+        name: 'Oreo Milk Boba',
+        category: 'Special Boba',
+        price: 26,
+        bestSeller: false,
+        description: 'Crushed Oreo cookies blended into chilled milk tea with chewy boba pearls.',
+        image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'sb-mango-popping',
+        name: 'Mango Popping Boba',
+        category: 'Special Boba',
+        price: 25,
+        bestSeller: false,
+        description: 'Sunny mango smoothie tea bursting with juicy mango popping boba pearls.',
+        image: 'https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=1000&q=85',
+      },
+      // SPECIAL DEALS
+      {
+        id: 'deal-duo',
+        name: 'Boba Duo',
+        category: 'Special Deals',
+        price: 39,
+        bestSeller: false,
+        description: 'Pick any 2 regular drinks and save! Perfect for sharing with a friend.',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'deal-friends',
+        name: 'Friends Pack (4 Drinks)',
+        category: 'Special Deals',
+        price: 79,
+        bestSeller: false,
+        description: '4 refreshing regular drinks with custom sugar and ice levels for the squad.',
+        image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        id: 'deal-classic-2',
+        name: 'Any 2 Classic Milk Teas',
+        category: 'Special Deals',
+        price: 40,
+        bestSeller: false,
+        description: 'Enjoy any two classic milk teas with warm tapioca pearls included.',
+        image: FEATURED_BOBA_IMG,
+      },
+    ];
+
+    const CATEGORIES = ['All', 'Milk Tea', 'Fruit Tea', 'Special Boba', 'Special Deals'];
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let activeProduct = null;
+    let cart = JSON.parse(localStorage.getItem('boba_bloom_cart') || '[]');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function createCardHTML(item) {
+      return `
+        <article class="group bg-white rounded-3xl border border-lilac overflow-hidden shadow-sm hover:shadow-xl hover:shadow-purple-100/80 transition flex flex-col">
+          <div class="drink-img-wrap aspect-[4/3] w-full p-0 overflow-hidden relative">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover object-center" />
+            <span class="absolute top-3 left-3 bg-white/95 text-plum text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">${item.category}</span>
+            ${item.bestSeller ? '<span class="absolute top-3 right-3 bg-pink-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">Best Seller</span>' : ''}
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg text-plum leading-snug">${item.name}</h3>
+            <p class="text-xs sm:text-sm text-plum/65 mt-1.5 line-clamp-2 flex-1">${item.description}</p>
+            <div class="flex items-center justify-between gap-3 pt-4 mt-4 border-t border-lavender">
+              <span class="font-display font-bold text-lg text-plum">AED ${item.price}</span>
+              <button type="button" onclick="openCustomizeModal('${item.id}')" class="px-4 py-2 rounded-full bg-plum hover:bg-pink-500 text-white text-xs sm:text-sm font-bold transition active:scale-95">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFilters() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="setCategory('${cat}')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition border ${active ? 'bg-plum text-white border-plum shadow-sm' : 'bg-white text-plum border-lilac hover:bg-lavender'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderMenu();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderFilters();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById('menuGrid');
+      const empty = document.getElementById('emptySearchState');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(createCardHTML).join('');
+      }
+    }
+
+    function renderSections() {
+      document.getElementById('heroFeaturedImg').src = FEATURED_BOBA_IMG;
+      document.getElementById('bestSellersGrid').innerHTML = MENU_ITEMS.filter((i) => i.bestSeller).map(createCardHTML).join('');
+      document.getElementById('dealsGrid').innerHTML = MENU_ITEMS.filter((i) => i.category === 'Special Deals').map(createCardHTML).join('');
+    }
+
+    // CUSTOMIZE MODAL
+    function openCustomizeModal(id) {
+      activeProduct = MENU_ITEMS.find((i) => i.id === id);
+      if (!activeProduct) return;
+      document.getElementById('modalImg').src = activeProduct.image;
+      document.getElementById('modalTitle').textContent = activeProduct.name;
+      document.getElementById('modalDesc').textContent = activeProduct.description;
+      document.querySelector('input[name="size"][value="Regular"]').checked = true;
+      document.querySelector('input[name="sugar"][value="50%"]').checked = true;
+      document.querySelector('input[name="ice"][value="Less Ice"]').checked = true;
+      document.querySelectorAll('input[name="topping"]').forEach((c) => (c.checked = false));
+      document.getElementById('modalNote').value = '';
+      updateModalPrice();
+      const modal = document.getElementById('customizeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateModalPrice() {
+      if (!activeProduct) return 0;
+      const sizeExtra = Number(document.querySelector('input[name="size"]:checked')?.dataset.extra || 0);
+      let toppingExtra = 0;
+      document.querySelectorAll('input[name="topping"]:checked').forEach((c) => {
+        toppingExtra += Number(c.dataset.extra || 0);
+      });
+      const total = activeProduct.price + sizeExtra + toppingExtra;
+      document.getElementById('modalTotal').textContent = `AED ${total}`;
+      return total;
+    }
+
+    function confirmAddToCart() {
+      if (!activeProduct) return;
+      const size = document.querySelector('input[name="size"]:checked').value;
+      const sugar = document.querySelector('input[name="sugar"]:checked').value;
+      const ice = document.querySelector('input[name="ice"]:checked').value;
+      const toppings = Array.from(document.querySelectorAll('input[name="topping"]:checked')).map((c) => c.value);
+      const note = document.getElementById('modalNote').value.trim();
+      const unitPrice = updateModalPrice();
+
+      const key = `${activeProduct.id}|${size}|${sugar}|${ice}|${toppings.join(',')}|${note}`;
+      const existing = cart.find((i) => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: activeProduct.id,
+          name: activeProduct.name,
+          image: activeProduct.image,
+          unitPrice,
+          qty: 1,
+          details: `${size} • Sugar ${sugar} • ${ice}${toppings.length ? ' • +' + toppings.join(', ') : ''}${note ? ' • Note: ' + note : ''}`,
+        });
+      }
+      saveCart();
+      closeCustomizeModal();
+      showToast(`${activeProduct.name} added to cart!`);
+    }
+
+    // CART LOGIC
+    function saveCart() {
+      localStorage.setItem('boba_bloom_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function changeQty(key, delta) {
+      const item = cart.find((i) => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.key !== key);
+      }
+      saveCart();
+    }
+
+    function removeItem(key) {
+      cart = cart.filter((i) => i.key !== key);
+      saveCart();
+    }
+
+    function openCart() {
+      const d = document.getElementById('cartDrawer');
+      d.classList.remove('hidden');
+      d.classList.add('flex');
+      renderCart();
+    }
+
+    function closeCart() {
+      const d = document.getElementById('cartDrawer');
+      d.classList.add('hidden');
+      d.classList.remove('flex');
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+      const orderType = document.querySelector('input[name="orderType"]:checked')?.value || 'Delivery';
+      const delivery = subtotal === 0 || orderType === 'Pickup' || subtotal >= CONFIG.freeDeliveryThreshold ? 0 : CONFIG.deliveryFee;
+      return { subtotal, delivery, total: subtotal + delivery, orderType };
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCountBadge').textContent = count;
+
+      const list = document.getElementById('cartItemsList');
+      const empty = document.getElementById('cartEmptyState');
+      const checkout = document.getElementById('checkoutSection');
+
+      if (!cart.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        checkout.classList.add('hidden');
+        document.getElementById('deliveryProgressText').textContent = `Add AED ${CONFIG.freeDeliveryThreshold} more for FREE delivery!`;
+        document.getElementById('deliveryProgressBar').style.width = '0%';
+        return;
+      }
+
+      empty.classList.add('hidden');
+      checkout.classList.remove('hidden');
+
+      list.innerHTML = cart.map((item) => `
+        <div class="flex gap-3 p-3 rounded-2xl border border-lilac bg-lavender/20">
+          <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-lavender">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover object-center" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h5 class="font-display font-bold text-sm text-plum leading-tight">${item.name}</h5>
+              <button type="button" onclick="removeItem('${item.key.replace(/'/g, "\\'")}')" class="text-plum/40 hover:text-rose-500 text-xs font-bold">✕</button>
+            </div>
+            <p class="text-[11px] text-plum/65 mt-0.5 leading-snug">${item.details}</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-bold text-xs text-plum">AED ${item.unitPrice * item.qty}</span>
+              <div class="flex items-center gap-2 bg-white border border-lilac rounded-full px-2 py-0.5">
+                <button type="button" onclick="changeQty('${item.key.replace(/'/g, "\\'")}', -1)" class="w-5 h-5 font-bold text-plum">−</button>
+                <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
+                <button type="button" onclick="changeQty('${item.key.replace(/'/g, "\\'")}', 1)" class="w-5 h-5 font-bold text-plum">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const { subtotal, delivery, total, orderType } = getCartTotals();
+      document.getElementById('addressFieldWrap').classList.toggle('hidden', orderType === 'Pickup');
+      document.getElementById('cartSubtotal').textContent = `AED ${subtotal}`;
+      document.getElementById('cartDeliveryFee').textContent = delivery === 0 ? 'FREE' : `AED ${delivery}`;
+      document.getElementById('cartGrandTotal').textContent = `AED ${total}`;
+
+      const remaining = Math.max(0, CONFIG.freeDeliveryThreshold - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / CONFIG.freeDeliveryThreshold) * 100));
+      document.getElementById('deliveryProgressBar').style.width = `${pct}%`;
+      document.getElementById('deliveryProgressText').textContent =
+        remaining === 0 ? 'Awesome! You unlocked FREE delivery!' : `Add AED ${remaining} more for FREE delivery!`;
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const { subtotal, delivery, total, orderType } = getCartTotals();
+
+      const lines = [
+        `*${CONFIG.businessName} — New Order*`,
+        `Order Type: ${orderType}`,
+        `Customer: ${name || 'Not provided'}`,
+        `Mobile: ${phone || 'Not provided'}`,
+      ];
+      if (orderType === 'Delivery') lines.push(`Address: ${address || 'Not provided'}`);
+      lines.push('', '*Items Ordered:*');
+      cart.forEach((i, idx) => {
+        lines.push(`${idx + 1}. ${i.name} x${i.qty} — AED ${i.unitPrice * i.qty}`);
+        lines.push(`   _${i.details}_`);
+      });
+      lines.push('', `Subtotal: AED ${subtotal}`);
+      lines.push(`Delivery: ${delivery === 0 ? 'FREE' : 'AED ' + delivery}`);
+      lines.push(`*Grand Total: AED ${total}*`);
+      if (notes) lines.push(`Instructions: ${notes}`);
+      return lines.join('\n');
+    }
+
+    function placeWhatsAppOrder() {
+      const err = document.getElementById('checkoutError');
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const { orderType } = getCartTotals();
+
+      if (!name || !phone || (orderType === 'Delivery' && !address)) {
+        err.textContent = 'Please fill in your name, mobile number, and delivery address (if delivery is selected).';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      const msg = encodeURIComponent(buildOrderMessage());
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyOrderMessage() {
+      const text = buildOrderMessage();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Order message copied!');
+    }
+
+    // INIT
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+    renderSections();
+    renderFilters();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
